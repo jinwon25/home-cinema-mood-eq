@@ -1,5 +1,5 @@
 # 🍿 POFLIX: AI 기반 홈 시네마 음향 자동 최적화 시스템
-> **Scene-Aware Smart Audio Optimization** > 당신의 거실을 완벽한 영화관으로. 공간의 구조와 영상의 감정을 AI가 동시에 분석하여 최적의 홈 시네마 음향을 자동으로 세팅해 주는 시스템입니다.
+> **Scene-Aware Smart Audio Optimization** — 방의 구조와 영화 장면의 감정을 함께 분석해 홈 시네마 음향을 자동으로 조절합니다.
 
 ## 📌 Project Background & Necessity
 * **공간이 만드는 음향 한계:** 한국형 LDK(Living-Dining-Kitchen) 구조는 비대칭 음향 환경을 초래하며, 벽과 가구 반사로 인한 음질 왜곡(Booming)이 발생합니다.
@@ -7,15 +7,15 @@
 * **기존 솔루션의 한계:** Sonos, Apple HomePod 등 기존 기기들은 1회성 공간 측정(정적 EQ)에 그치며, 영상의 상황(액션, 대화 등)에 맞춘 실시간 동적 제어는 불가능합니다.
 
 ## ✨ Key Features & Architecture
-본 프로젝트는 크게 **[기술 1] 공간 인식**과 **[기술 2] 콘텐츠 인식**의 투 트랙(Two-Track)으로 작동합니다.
+**[기술 1] 공간 인식**은 방에 맞춰 음향을 보정하고, **[기술 2] 콘텐츠 인식**은 장면에 맞춰 EQ와 효과를 조절합니다.
 
 ### 1. 기술 1: 공간 인식 기반 음향 최적화 (Spatial Audio Optimization)
 휴대폰 센서와 1회의 스윕(Sweep) 음원 재생만으로 방의 음향 지문을 파악하고 최적의 스피커 배치를 추천합니다.
 * **공간 및 음향 데이터 수집:** 스마트폰 LiDAR/RoomPlan으로 3D 지도를 생성하고, 테스트 음원(Sweep)을 녹음.
 * **멀티모달 음향 예측 (xRIR):** * 공간을 보는 눈 (ConvNeXT): 방의 형태와 구조 파악 — ViT를 baseline으로 비교 평가 후 C50 Error 유의 개선(p=0.0085)을 근거로 ConvNeXT 채택
   * 소리를 듣는 귀 (ResNet-18): 울림의 패턴과 잔향 분석
-  * Cross-Attention 융합을 통해 1024차원의 공간 음향 지문(xRIR) 예측.
-* **최적 배치 가이드 & 자동 보정:** 물리적으로 음향이 가장 훌륭한 5곳의 좌표를 추천하고, 배치 후 최종 Inverse EQ를 계산하여 공간 보정을 마무리합니다.
+  * 두 특징을 Cross-Attention으로 결합해 1024차원의 공간 음향 지문(xRIR)을 예측.
+* **최적 배치 가이드 & 자동 보정:** 음향 조건이 좋은 스피커 위치 5곳을 추천하고, 배치가 끝나면 Inverse EQ를 계산해 공간 음향을 보정합니다.
 
 ### 2. 기술 2: 콘텐츠 인식 기반 자동 EQ (Content-Aware Dynamic EQ)
 영상 장면의 분위기와 대사를 분석하여 실시간으로 사운드를 믹싱합니다.
@@ -26,7 +26,7 @@
 * **VAD 기반 Dialogue Protection:** Silero VAD가 측정한 씬 내 대사 비율(`density`)로 voice-critical 대역(1·2·4 kHz)의 EQ gain을 선형 감쇠(`g_eff = g_orig · (1 − (1 − α_d)·density)`). Reverb tail도 대사 구간만 30 ms raised-cosine crossfade로 bypass.
 
 ## 🗂 Dataset Processing
-연구실 환경이 아닌 실제 상용 홈 시네마 환경에 맞추기 위해, 글로벌 논문의 데이터셋을 도메인에 맞게 전면 재가공했습니다.
+홈 시네마의 실제 시청 환경에 맞게 기존 연구의 공간·영상 데이터를 다시 가공했습니다.
 
 ### 1. 공간 음향 데이터셋 (AcousticRooms Refinement)
 * 원본 논문(*Hearing Anywhere in Any Environment, CVPR 2025*)의 260개 공간, 30만 개 RIR 데이터를 필터링.
@@ -34,12 +34,12 @@
 * 실제 주거 공간의 가구 재질과 저음역대 부밍(Booming) 현상을 반영한 High-Fidelity 시뮬레이션 적용.
 
 ### 2. 감정 분석 데이터셋 (LIRIS-ACCEDE)
-* 총 160편의 영화, 9,800개 클립을 기반으로 한 V/A(Valence-Arousal) 모델 학습.
+* 영화 160편, 클립 9,800개로 구성된 LIRIS-ACCEDE를 영화 단위로 나눠 V/A(Valence-Arousal) 모델을 학습하고 평가.
 * 4초 길이의 윈도우 슬라이딩(Stride 2초) 기법을 적용하여 입력 형식을 표준화하고 샘플 수를 확장.
 * **OOD(Out-of-Distribution) 평가:** COGNIMUSE 데이터셋(200개 클립)을 활용하여, 학습에 쓰이지 않은 새로운 영화에 대한 일반화 성능 검증 완료.
 
 ## 📐 Evaluation Metrics
-POFLIX 시스템의 신뢰성을 증명하기 위해 다음과 같은 평가 지표를 활용합니다.
+공간 보정의 정확도와 처리 시간, 감정 예측 성능, 보정 전후의 음향과 청취 선호를 각각 평가했습니다.
 
 | 분류 | 적용 기술 | 평가지표 (Metrics) | 검증 목적 |
 | :--- | :--- | :--- | :--- |

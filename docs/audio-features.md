@@ -1,10 +1,8 @@
 # MoodEQ Dual-Layer 음향 기능 레퍼런스
 
-> 본 문서는 MoodEQ 파이프라인의 **추론 이후** 단계, 즉 예측된 V/A(Valence/Arousal) 와
-> mood 를 실제 오디오로 변환하는 EQ/FX 단계의 **모든 음향 기술** 을 정리한다.
+> MoodEQ는 장면마다 V/A(Valence/Arousal)와 mood를 예측한다. 여기서는 **추론 이후**에 이 예측값으로 EQ와 효과(FX)를 조절하는 과정을 다룬다.
 >
-> 원칙: **모든 수치·선택은 (a) peer-reviewed 문헌 근거, (b) 업계 표준 cutoff,
-> (c) pedalboard 기본값, (d) 안전 장치 중 하나로 분류 가능해야 한다. 임의 수치 금지.**
+> 각 설정값과 설계 선택에는 **(a) 동료 심사를 거친 문헌, (b) 업계 표준 cutoff, (c) pedalboard 기본값, (d) 안전장치** 중 하나의 근거가 있어야 한다. 임의로 수치를 정하지 않는다.
 >
 > 관련 파일:
 > - `model/autoEQ/infer_pseudo/eq_preset.py` — Layer 1 EQ 테이블·Q·공식
@@ -19,7 +17,7 @@
 1. 왜 **EQ 와 FX 를 두 개의 layer 로 나눴나?**
 2. **10-band peaking EQ** 란 무엇이고, 왜 이 10 개 주파수를 골랐나?
 3. **mood 마다 dB 값** 은 어디서 온 숫자인가? (임의인가?)
-4. 대사는 어떻게 보호하나? (**α_d 공식의 유도**)
+4. 대사 보호에 쓰는 **α_d 공식**은 어떻게 유도했나?
 5. Shelf/Reverb/Limiter 는 각각 무엇을 하는가? 왜 이 파라미터인가?
 6. 왜 **compression, stereo width 는 쓰지 않나?**
 7. 전체 체인이 실제로 귀에 어떻게 들리는가?

@@ -1,6 +1,6 @@
 # Base Model — FROZEN 2026-04-22 (rev. Phase 3 — Test evaluation 완료)
 
-**이 문서는 단일 진실 source입니다.** Phase 3 test 평가가 완료되어 BASE Model 이 최종 확정되었습니다. 본 문서의 §5 에 test 결과가 기록되어 있으며, V5-FINAL §14-3 에 따라 **test 재평가는 금지** 됩니다.
+**이 문서를 BASE Model의 최종 기준으로 삼습니다.** Phase 3 test 평가를 마치고 모델을 확정했습니다. §5에 test 결과를 기록했습니다. V5-FINAL §14-3에 따라 **test 재평가는 금지합니다**.
 
 **Revision history**:
 - **2026-04-21 (initial)**: V5-FINAL §3 + Engineering fix 3종 (LayerNorm + MLP) + B-split + head_dropout=0.3 + wd=1e-4. **A + K=4** baseline (CCC 0.3672 ± 0.020).

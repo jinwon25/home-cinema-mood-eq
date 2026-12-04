@@ -1,6 +1,6 @@
 # Mood-EQ Worker (B 역할) — Ubuntu 진행 가이드
 
-영상 분위기 자동 EQ 적용 시스템의 추론/EQ 워커.
+영상 장면의 분위기를 추론하고 그 결과에 맞춰 EQ를 적용하는 워커입니다.
 
 ---
 
@@ -214,7 +214,7 @@ python -m model.autoEQ.inference.analyzer $JOB_ID
 
 ## 3주차 — 평가
 
-청취 평가는 백엔드와 분리된 `evaluation/` 디렉토리에서 진행합니다. 전체 셋업/실행은 `evaluation/README.md`에 정리되어 있고, 여기서는 순서만 요약합니다.
+청취 평가는 백엔드와 별도로 `evaluation/`에서 실행합니다. 아래는 작업 순서이고, 자세한 설치·실행 방법은 `evaluation/README.md`에 있습니다.
 
 ### Step 10. webMUSHRA 클론 + PHP 설치 (한 번만)
 
