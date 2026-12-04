@@ -1,11 +1,12 @@
 # Mood EQ Backend
 
-영상 파일을 올리고 job 상태를 확인한 뒤 원본이나 EQ 적용본을 내려받는 FastAPI 서버입니다. 이 초기 버전에서는 업로드와 파일 관리만 동작합니다. ML 분석과 EQ 처리는 아직 연결하지 않았습니다.
+영상을 받으면 [업로드 API](api/upload.py)가 오디오 트랙을 확인하고 [Mood-EQ 워커](core/pipeline_runner.py)를 백그라운드에서 실행합니다. 앱은 작업 상태를 조회해 처리가 끝나면 원본과 EQ 적용본을 내려받습니다.
 
 ## 사전 요구사항
 
 - Python 3.10 이상
 - 설치 확인: `python --version`
+- 업로드 검사에는 `ffprobe`가 필요합니다. 실제 처리에는 FFmpeg, 콘텐츠 처리 의존성, 외부 백본과 학습 체크포인트가 필요합니다. 워커가 사용하는 Python 경로는 저장소 루트의 `venv/bin/python`입니다. [모델 실행 조건](../README.md#실행-조건과-확인-방법)
 
 ## 설치 방법
 
@@ -37,24 +38,27 @@ curl http://localhost:8000/api/health
 curl -X POST -F "file=@test.mp4" http://localhost:8000/api/upload
 ```
 
+아래 명령의 `JOB_ID`에는 업로드 응답의 `job_id`를 넣습니다.
+
 ### Job 상태 조회
 ```bash
-curl http://localhost:8000/api/jobs/<job_id>/status
+JOB_ID='업로드 응답의 job_id'
+curl "http://localhost:8000/api/jobs/$JOB_ID/status"
 ```
 
 ### 원본 다운로드
 ```bash
-curl -o original.mp4 http://localhost:8000/api/jobs/<job_id>/download/original
+curl -o original.mp4 "http://localhost:8000/api/jobs/$JOB_ID/download/original"
 ```
 
-### 처리된 영상 다운로드 (현재는 409, DEV_FAKE_PROCESSED=true 시 원본 반환)
+### 처리된 영상 다운로드
 ```bash
-curl -o processed.mp4 http://localhost:8000/api/jobs/<job_id>/download/processed
+curl -o processed.mp4 "http://localhost:8000/api/jobs/$JOB_ID/download/processed"
 ```
 
 ### Job 삭제
 ```bash
-curl -X DELETE http://localhost:8000/api/jobs/<job_id>
+curl -X DELETE "http://localhost:8000/api/jobs/$JOB_ID"
 ```
 
 ## 환경 변수 설명
@@ -70,7 +74,7 @@ curl -X DELETE http://localhost:8000/api/jobs/<job_id>
 | `ALLOWED_EXTENSIONS` | `mp4,mov,mkv,avi,webm` | 허용할 영상 확장자 (쉼표 구분) |
 | `DEV_FAKE_PROCESSED` | `false` | `true` 설정 시 `/download/processed`가 원본을 반환. **개발/테스트 전용, 운영 배포 시 반드시 `false`** |
 
-## 폴더 구조 설명
+## 업로드와 파일 관리에 쓰는 경로
 
 ```
 backend/
@@ -88,8 +92,8 @@ backend/
 └── data/jobs/{job_id}/  # Job 단위 영구 저장소
     ├── original.{ext}   # 업로드 완료 시 생성
     ├── meta.json        # 상태와 메타데이터
-    ├── timeline.json    # 분석 완료 후 (현재는 없음)
-    └── processed.mp4    # EQ 처리 완료 후 (현재는 없음)
+    ├── timeline.json    # 분석 완료 후 생성
+    └── processed.mp4    # EQ 처리 완료 후 생성
 ```
 
 ## 자주 발생하는 문제
@@ -97,4 +101,4 @@ backend/
 - **포트 8000 충돌**: `.env`의 `PORT` 값을 다른 포트로 변경하세요.
 - **파일 업로드 실패**: `tmp/uploads/`, `data/jobs/` 폴더 권한을 확인하세요.
 - **`pydantic-settings` 설치 오류**: pydantic 2.x 버전이 설치되어 있는지 확인하세요.
-- **`/download/processed`가 409 반환**: 정상 동작입니다. 분석 기능이 아직 통합되지 않은 상태입니다. 테스트용으로 원본을 반환받고 싶다면 `.env`의 `DEV_FAKE_PROCESSED=true`로 설정하세요.
+- **처리본 다운로드에서 409 응답**: 먼저 job 상태를 조회하세요. `completed`가 되기 전에는 처리본을 받을 수 없습니다. 작업이 실패했다면 상태 응답의 `error_message`를 확인하세요.

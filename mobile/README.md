@@ -1,6 +1,6 @@
 # Mood EQ Mobile
 
-영상을 올리고 분석 상태를 확인한 뒤 원본과 EQ 적용본을 내려받아 A/B 비교 재생하는 React Native CLI 앱입니다. 이 초기 버전에서는 업로드와 다운로드·재생 UI만 동작합니다. ML 분석은 아직 연결하지 않았습니다.
+React Native CLI로 만든 홈 시네마 앱입니다. 영상의 감정 분석과 EQ 처리는 [백엔드](../backend/README.md)가 맡고, 앱은 처리 상태를 표시한 뒤 원본과 EQ 적용본을 내려받아 비교 재생합니다. 스피커 배치에는 방을 스캔하는 [iOS RoomScanner](src/native/README.md)를 사용합니다.
 
 ## 사전 요구사항 (환경 셋업)
 
@@ -43,9 +43,11 @@ cd ios && pod install && cd ..    # Mac만
 
 ## 백엔드 URL 설정
 
-- **iOS 시뮬레이터**: 기본 (`localhost`) — 변경 불필요
-- **Android 에뮬레이터**: 기본 (`10.0.2.2`) — 변경 불필요
-- **실기기**: `src/constants/config.ts`의 `DEVICE_BACKEND_URL`을 본인 컴퓨터의 LAN IP로 변경
+[앱 연결 설정](src/constants/config.ts)의 `BACKEND_MODE` 기본값은 `local`이고 포트는 `8000`입니다.
+
+- **Android 에뮬레이터**는 `10.0.2.2`로 호스트에 접속합니다.
+- **iOS**는 Metro 호스트를 자동으로 찾습니다. 감지하지 못하면 `FALLBACK_LOCAL_IP`를 쓰므로 이 값을 서버를 실행하는 컴퓨터의 LAN IP에 맞춥니다.
+- **원격 서버**에 연결하려면 `REMOTE_BACKEND_URL`을 서버 주소로 바꾸고 `BACKEND_MODE`를 `remote`로 설정한 뒤 앱을 다시 빌드합니다.
 
 ## 실행 방법
 
@@ -54,41 +56,17 @@ npx react-native start                # 터미널 1: Metro bundler
 npx react-native run-android          # 터미널 2 (또는 run-ios)
 ```
 
-## 화면 흐름
+## 영상 업로드와 비교 재생
 
-```
-HomeScreen
-   ├─ "영상 업로드" → UploadScreen
-   │                     ├─ 영상 선택 → "업로드"
-   │                     └─ 업로드 성공 → ResultScreen (replace)
-   │                                         ├─ 상태 polling
-   │                                         ├─ "분석 완료" 시 PlaybackScreen 자동 이동
-   │                                         └─ 개발 테스트용 "강제 이동" 버튼
-   │                                                ↓
-   │                                         PlaybackScreen
-   │                                            ├─ 원본/EQ 적용본 순차 다운로드
-   │                                            ├─ react-native-video로 재생
-   │                                            ├─ A/B 토글 (원본 ↔ EQ 적용)
-   │                                            └─ 삭제 버튼 (서버 + 로컬)
-   │
-   └─ "스피커 위치 자동 배정" → SpeakerPlacementScreen (다른 팀 구현)
-```
+1. 홈에서 영상을 올리면 앱이 분석 화면에서 서버의 진행 상태를 확인합니다.
+2. 처리가 끝나면 재생 화면으로 이동해 원본과 EQ 적용본을 차례로 내려받습니다. A/B 토글을 눌러 같은 장면을 비교합니다.
+3. 재생 화면에서 영상을 삭제하면 서버의 job과 기기에 받은 파일을 함께 제거합니다.
 
-## 개발 테스트 방법
-
-현재 skeleton 단계에서는 서버의 ML/EQ 처리가 없기 때문에 `processed.mp4`가 실제 존재하지 않습니다. A/B 토글 UI를 테스트하려면:
-
-1. 백엔드 `.env`에 `DEV_FAKE_PROCESSED=true` 설정 후 서버 재시작
-2. 앱에서 영상 업로드
-3. ResultScreen의 "테스트용: 강제 재생 화면으로 이동" 버튼 누름
-4. PlaybackScreen이 원본을 두 번 다운로드 (original + processed 엔드포인트 둘 다 원본 반환)
-5. A/B 토글을 눌러보면 UI가 동작하지만 소리는 동일 (둘 다 원본이므로)
-
-실제 EQ 적용본은 Phase 2 이후 서버에 ML과 pedalboard 처리가 통합되면 정상 반환됩니다.
+개발 중 다운로드 동작만 확인할 때는 백엔드의 `DEV_FAKE_PROCESSED=true` 설정으로 원본을 처리본 대신 받을 수 있습니다. 이때는 A/B 토글의 두 음원이 같습니다. 이 설정은 백엔드의 작업 상태를 `completed`로 바꾸지는 않습니다.
 
 ## 로컬 저장 공간 관리
 
-앱은 다운로드한 영상을 `{DocumentDirectoryPath}/jobs/{id}/`에 저장합니다. 한 영상당 약 원본 크기의 2배가 필요합니다 (original + processed). 사용자는 PlaybackScreen의 삭제 버튼으로 개별 job을 제거할 수 있습니다.
+앱은 다운로드한 영상을 `{DocumentDirectoryPath}/jobs/{id}/`에 저장합니다. 한 영상당 약 원본 크기의 2배가 필요합니다 (original + processed).
 
 향후 확장: HomeScreen에 로컬 저장 job 목록 + 일괄 정리 기능 추가 예정.
 

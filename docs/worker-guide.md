@@ -214,7 +214,7 @@ python -m model.autoEQ.inference.analyzer $JOB_ID
 
 ## 3주차 — 평가
 
-청취 평가는 백엔드와 별도로 `evaluation/`에서 실행합니다. 아래는 작업 순서이고, 자세한 설치·실행 방법은 `evaluation/README.md`에 있습니다.
+청취 평가는 백엔드와 별도로 `evaluation/`에서 실행합니다. 자세한 설치·실행 방법은 [청취 평가 안내](../evaluation/README.md)에 있습니다.
 
 ### Step 10. webMUSHRA 클론 + PHP 설치 (한 번만)
 

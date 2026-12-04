@@ -5,10 +5,10 @@
 > 각 설정값과 설계 선택에는 **(a) 동료 심사를 거친 문헌, (b) 업계 표준 cutoff, (c) pedalboard 기본값, (d) 안전장치** 중 하나의 근거가 있어야 한다. 임의로 수치를 정하지 않는다.
 >
 > 관련 파일:
-> - `model/autoEQ/infer_pseudo/eq_preset.py` — Layer 1 EQ 테이블·Q·공식
-> - `model/autoEQ/playback/pipeline.py` — Layer 1 biquad 적용
-> - `generate_fx_demo.py` — Layer 2 shelf/reverb/limiter
-> - `model/autoEQ/train_liris/BASE_MODEL.md` §4d — Dual-layer 아키텍처 공식 기록
+> - [model/autoEQ/infer_pseudo/eq_preset.py](../model/autoEQ/infer_pseudo/eq_preset.py) — Layer 1 EQ 테이블·Q·공식
+> - [model/autoEQ/playback/pipeline.py](../model/autoEQ/playback/pipeline.py) — Layer 1 biquad 적용
+> - [generate_fx_demo.py](../scripts/demos/generate_fx_demo.py) — Layer 2 shelf/reverb/limiter
+> - [model/autoEQ/train_liris/BASE_MODEL.md](../model/autoEQ/train_liris/BASE_MODEL.md) §4d — Dual-layer 아키텍처 공식 기록
 
 ---
 

@@ -8,23 +8,11 @@ iOS RoomPlan API를 React Native에서 사용하기 위한 브릿지.
 - iOS 16.0 이상
 - LiDAR 탑재 디바이스 (iPhone 12 Pro 이상의 Pro 모델, iPad Pro 2020+)
 
-### Xcode 수동 작업 필요
+### 네이티브 파일과 빌드 설정
 
-`mobile/ios/MoodEQ/` 폴더에 다음 파일들이 있어야 합니다:
-- `RoomScanner.swift`
-- `RoomScanViewController.swift`
-- `RoomScanner.m`
-- `MoodEQ-Bridging-Header.h`
+[RoomScanner.swift](../../ios/RoomScanner.swift), [RoomScanViewController.swift](../../ios/RoomScanViewController.swift), [RoomScanner.m](../../ios/RoomScanner.m)은 `mobile/ios/`에 있습니다. [Xcode 프로젝트](../../ios/MoodEQ.xcodeproj/project.pbxproj)에서 세 파일과 RoomPlan 프레임워크를 등록하고 `MoodEQ/MoodEQ-Bridging-Header.h`를 지정합니다. 앱 타깃의 최소 iOS 버전은 16.6입니다.
 
-**중요**: 이 파일들은 Xcode 프로젝트 빌드 타깃에 수동으로 추가해야 합니다.
-
-1. `open mobile/ios/MoodEQ.xcworkspace`
-2. 좌측 Project Navigator에서 `MoodEQ` 폴더 우클릭 → "Add Files to MoodEQ..."
-3. 위 4개 파일 선택, "Add to targets: MoodEQ" 체크 확인 후 추가
-4. 좌측에서 MoodEQ 프로젝트(파란 아이콘) 클릭 → TARGETS: MoodEQ → General 탭
-5. "Frameworks, Libraries, and Embedded Content" 섹션에서 + 버튼 → "RoomPlan" 검색 후 추가
-6. Build Settings → "Objective-C Bridging Header" 검색 → 값에 `MoodEQ/MoodEQ-Bridging-Header.h` 입력
-7. General 탭 → Minimum Deployments → iOS 16.0으로 설정
+[Xcode 설정과 실기기 테스트](../../PHASE1_SETUP.md)에서 타깃 등록 여부, 서명 설정, 지원 기기의 스캔 동작을 확인할 수 있습니다.
 
 ### 사용법
 

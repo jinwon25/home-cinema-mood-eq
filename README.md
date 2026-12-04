@@ -6,10 +6,6 @@
 
 > 포스코 청년 AI·Big Data 아카데미 32기 최우수상 — AI 부문, 5인 팀 프로젝트
 
-## 문서 읽기 안내
-
-[시스템·실험 문서 안내](docs/README.md)에서 읽는 순서와 용어 풀이를 확인할 수 있습니다.
-
 ## 프로젝트 한눈에 보기
 
 | 항목 | 내용 |
@@ -54,19 +50,13 @@ flowchart LR
 
 | 경로 | 역할 |
 |---|---|
-| `backend/`, `mobile/` | FastAPI 서버와 스캔·녹음·UI 앱 |
+| [백엔드](backend/README.md) · [모바일](mobile/README.md) | FastAPI 서버와 스캔·녹음·UI 앱 |
 | `model/`, `run_pipeline.py` | 모델·음향 처리 및 입력 영상 → 타임라인 → EQ·효과 적용 |
 | `scripts/`, `tools/` | 특징 추출·ablation·데모 생성·객관 지표 측정 |
-| `evaluation/` | 청취 평가 UI·씬 라벨·평가 절차 |
-| `docs/` | 발표자료·설계·운영 가이드·버전별 의사결정 |
+| [청취 평가](evaluation/README.md) | 청취 평가 UI·씬 라벨·평가 절차 |
+| [시스템·실험 문서 안내](docs/README.md) | 용어 풀이, 발표자료, 음향 설계, 워커 운영, 버전별 의사결정 |
 
-- [상세 실험 기록](docs/PROJECT_DETAILS.md) · [팀 발표자료](docs/POFLIX_발표자료.pdf)
-- [시스템 구성](docs/system-overview.md) · [Dual-Layer EQ와 대사 보호](docs/audio-features.md)
-- [워커 운영 가이드](docs/worker-guide.md) · [버전별 의사결정](docs/decisions/)
-- [V3.3 초기 명세](docs/specification.md) · [LIRIS 전환 계획](docs/liris-migration-plan.md)
-- [외부 모델·데이터 출처와 이용 조건](docs/THIRD_PARTY.md)
-
-V3.3은 CCMovies를 쓰던 초기 명세입니다. LIRIS로 전환한 과정과 최종 K=7 구성은 전환 문서와 버전별 기록에 나와 있습니다.
+[V3.3 초기 명세](docs/specification.md)는 CCMovies를 쓰던 시절의 기록입니다. LIRIS를 적용한 최종 K=7 구성은 [기준 모델 명세](model/autoEQ/train_liris/BASE_MODEL.md)에 있습니다.
 
 ## 실행 조건과 확인 방법
 
@@ -103,6 +93,6 @@ python tools/objective_metrics.py --ref path/to/reference.wav --test path/to/pro
 
 ## 프로젝트 정보
 
-아카데미 32기 C4의 5인 팀 프로젝트입니다. [MIT License](LICENSE)는 자체 코드 기준이며 외부 모델·데이터의 이용 조건은 별도입니다.
+아카데미 32기 C4의 5인 팀 프로젝트입니다. [MIT License](LICENSE)는 자체 코드에 적용됩니다. [외부 모델·데이터별 이용 조건](docs/THIRD_PARTY.md)은 자료마다 다릅니다.
 
 최진원 · [GitHub](https://github.com/jinwon25)

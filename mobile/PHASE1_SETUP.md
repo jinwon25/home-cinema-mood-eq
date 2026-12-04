@@ -1,8 +1,6 @@
 # Phase 1 (공간 환경 스캐닝) - 빌드 및 테스트 가이드
 
-## 자동 완료된 작업
-
-다음은 코드로 자동 처리되었습니다:
+## Phase 1에서 반영한 작업
 - [x] iOS Deployment Target 16.0으로 변경 (Podfile)
 - [x] Info.plist에 카메라 권한 추가
 - [x] Swift 네이티브 모듈 파일 생성 (RoomScanner.swift, RoomScanViewController.swift)
@@ -12,7 +10,9 @@
 - [x] SpeakerPlacementScreen 실제 스캔 화면으로 교체
 - [x] pod install 완료
 
-## 사용자가 수동으로 해야 할 작업 (Xcode)
+## Xcode 설정 확인
+
+[저장소의 Xcode 프로젝트](ios/MoodEQ.xcodeproj/project.pbxproj)에는 스캔 소스와 RoomPlan 프레임워크가 등록되어 있습니다. 아래 2–4단계는 등록이 빠진 프로젝트에서 복구할 때 사용합니다.
 
 ### 1. Xcode 워크스페이스 열기
 
@@ -51,7 +51,7 @@ MoodEQ/MoodEQ-Bridging-Header.h
 
 ### 5. iOS Deployment Target 확인
 
-**General** 탭 → **Minimum Deployments** → **iOS 16.0** 확인 (Podfile에서 이미 설정했지만 Xcode 프로젝트 설정도 일치해야 함)
+RoomPlan API에는 iOS 16.0 이상이 필요합니다. 현재 `MoodEQ` 앱 타깃의 Minimum Deployments는 **iOS 16.6**이므로 실기기도 이 버전 이상이어야 합니다.
 
 ### 6. Signing 설정
 
